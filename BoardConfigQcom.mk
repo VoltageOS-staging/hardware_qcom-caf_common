@@ -351,7 +351,9 @@ endif
 
 # Opt-in for old rmnet_data driver
 ifeq ($(filter $(UM_5_15_FAMILY) $(UM_6_1_FAMILY) $(UM_6_6_FAMILY) $(UM_6_12_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+ifeq ($(filter 5.15 6.1 6.6 6.12,$(TARGET_KERNEL_VERSION)),)
     $(call soong_config_set,rmnetctl,old_rmnet_data,true)
+endif
 endif
 
 # Use full QTI gralloc struct for GKI 2.0 targets
