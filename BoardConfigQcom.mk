@@ -389,7 +389,7 @@ else ifneq ($(filter $(UM_4_9_FAMILY),$(TARGET_BOARD_PLATFORM)),)
 else ifneq ($(filter $(UM_4_14_FAMILY),$(TARGET_BOARD_PLATFORM)),)
     QCOM_HARDWARE_VARIANT := sm8150
 else ifneq ($(filter $(UM_4_19_FAMILY),$(TARGET_BOARD_PLATFORM)),)
-    ifeq ($(TARGET_BOARD_PLATFORM)_$(TARGET_KERNEL_VERSION),kona_6.12)
+    ifneq ($(filter $(TARGET_BOARD_PLATFORM)_$(TARGET_KERNEL_VERSION),kona_6.12 bengal_6.12),)
         QCOM_HARDWARE_VARIANT := sm8250-6.12
     else
         QCOM_HARDWARE_VARIANT := sm8250
